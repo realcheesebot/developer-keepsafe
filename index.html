@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KeepSafe Intelligence SDK</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --bg-2: #10182a;
+      --panel: rgba(18, 26, 43, 0.92);
+      --panel-soft: rgba(255,255,255,.03);
+      --panel-border: #26324d;
+      --text: #e8eefc;
+      --muted: #9fb0d1;
+      --accent: #fd8337;
+      --accent-2: #f1d866;
+      --danger: #fd8337;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg), var(--bg-2));
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: .02em;
+      font-size: 1.05rem;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-text { display: inline-flex; align-items: baseline; gap: 4px; }
+    .brand span { color: var(--accent); }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.45fr .95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.24);
+    }
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .82rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      line-height: 1.02;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 60ch;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #08111d;
+    }
+    .btn-secondary {
+      border-color: var(--panel-border);
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+    }
+    .meta {
+      display: grid;
+      gap: 14px;
+    }
+    .meta-item {
+      padding: 16px 18px;
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      background: rgba(255,255,255,.02);
+    }
+    .meta-label {
+      color: var(--muted);
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 8px;
+    }
+    .meta-value {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .section {
+      margin-top: 22px;
+    }
+    .grid-3, .grid-2 {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .full-width { grid-column: 1 / -1; }
+    .copy {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: .97rem;
+    }
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .code-block {
+      margin-top: 14px;
+      background: #09101d;
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 16px;
+      overflow: auto;
+      color: #dbeafe;
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+    .endpoint {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .method {
+      display: inline-block;
+      min-width: 64px;
+      text-align: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: .76rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: white;
+    }
+    .get { background: #2d7dd2; }
+    .post { background: #1a9e6c; }
+    .put { background: #d98e04; }
+    .delete { background: #c94040; }
+    .path {
+      color: var(--accent-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .95rem;
+    }
+    .muted-note {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-top: 10px;
+    }
+    .warning {
+      border-left: 3px solid var(--danger);
+      padding-left: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    footer {
+      margin-top: 28px;
+      padding: 22px 4px 0;
+      border-top: 1px solid var(--panel-border);
+      color: var(--muted);
+      font-size: .92rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 960px) {
+      .hero, .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="https://keepsafe.ai" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="./assets/KeepSafe-orange.png" alt="KeepSafe logo" /><span class="brand-text"><span>KeepSafe Intelligence</span><span>SDK</span></span></a>
+      <div class="nav-links">
+        <a href="https://d2pj6flh19yu9u.cloudfront.net/access-docs/keepsafe-access-api.html" target="_blank" rel="noopener noreferrer">Swagger Documentation</a>
+        <a href="https://github.com/SilverPineSoftware/keepsafeintelligence-reference" target="_blank" rel="noopener noreferrer">Reference Implementation</a>
+        <a href="https://d9dt2cs2vxltk.cloudfront.net/" target="_blank" rel="noopener noreferrer">Demo</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="card">
+        <div class="eyebrow">Developer site</div>
+        <h1>Integrate the <a href="https://keepsafe.ai" target="_blank" rel="noopener noreferrer">KeepSafe Intelligence</a> SDK into your own app.</h1>
+        <p class="lead">The KeepSafe Intelligence SDK gives integrators a machine-to-machine path into monitored assets and event feeds. Authenticate with OAuth2 client credentials, fetch a user feed, and build your own event views, maps, and alert workflows.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://d2pj6flh19yu9u.cloudfront.net/access-docs/keepsafe-access-api.html" target="_blank" rel="noopener noreferrer">Open Swagger docs</a>
+          <a class="btn btn-secondary" href="https://github.com/SilverPineSoftware/keepsafeintelligence-reference" target="_blank" rel="noopener noreferrer">Reference implementation</a>
+          <a class="btn btn-secondary" href="https://d9dt2cs2vxltk.cloudfront.net/" target="_blank" rel="noopener noreferrer">Demo site</a>
+        </div>
+      </div>
+
+      <div class="card meta">
+        <div class="meta-item">
+          <div class="meta-label">Auth model</div>
+          <div class="meta-value">OAuth2 client credentials via Cognito</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Primary feed endpoint</div>
+          <div class="meta-value"><code>GET /v1/feed/{userid}</code></div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Asset endpoints</div>
+          <div class="meta-value">Create, list, retrieve, update, and delete monitored assets</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section grid-2">
+      <div class="card full-width">
+        <h2>Quickstart</h2>
+        <ol class="list">
+          <li>Request an access token using the OAuth2 <code>client_credentials</code> grant.</li>
+          <li>Include the Bearer token in requests to the KeepSafe Access API.</li>
+          <li>Call <code>GET /v1/feed/{userid}</code> to retrieve a user event feed.</li>
+          <li>Optionally manage monitored assets through the <code>/v1/assets</code> endpoints.</li>
+        </ol>
+        <div class="code-block"><pre>POST https://&lt;cognito-domain&gt;/oauth2/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials
+&amp;client_id=&lt;your-client-id&gt;
+&amp;client_secret=&lt;your-client-secret&gt;
+&amp;scope=keepsafe-access/feed</pre></div>
+      </div>
+    </section>
+
+    <section id="auth" class="section grid-2">
+    </section>
+
+    <section id="endpoints" class="section grid-3">
+      <div class="card">
+        <h2>Feed endpoint</h2>
+        <div class="endpoint"><span class="method get">GET</span><span class="path">/v1/feed/{userid}</span></div>
+        <p class="copy">Returns the event feed for the specified user. The response is based on JSON Feed items with KeepSafe-specific metadata under <code>_keepsafe</code>.</p>
+      </div>
+      <div class="card">
+        <h2>Asset collection</h2>
+        <div class="endpoint"><span class="method get">GET</span><span class="path">/v1/assets</span></div>
+        <div class="endpoint"><span class="method post">POST</span><span class="path">/v1/assets</span></div>
+        <p class="copy">List monitored assets for the authenticated user or create a new one with coordinates, radius, and optional description/query fields.</p>
+      </div>
+      <div class="card">
+        <h2>Individual asset</h2>
+        <div class="endpoint"><span class="method get">GET</span><span class="path">/v1/assets/{id}</span></div>
+        <div class="endpoint"><span class="method put">PUT</span><span class="path">/v1/assets/{id}</span></div>
+        <div class="endpoint"><span class="method delete">DELETE</span><span class="path">/v1/assets/{id}</span></div>
+        <p class="copy">Retrieve, update, or delete a specific asset. Ownership is enforced, so users can only modify assets associated with their token identity.</p>
+      </div>
+    </section>
+
+    <section id="data" class="section grid-2">
+    </section>
+
+    <section class="section grid-3">
+    </section>
+
+    <footer>
+      <div>Copyright © 2026 Silverpine Software. All rights reserved.</div>
+      <div><a class="footer-link" href="https://keepsafe.ai" target="_blank" rel="noopener noreferrer"><img class="footer-icon" src="./assets/KeepSafe-orange.png" alt="KeepSafe logo" />keepsafe.ai</a></div>
+    </footer>
+  </div>
+</body>
+</html>
