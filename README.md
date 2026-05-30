@@ -11,3 +11,11 @@ Developer site for the KeepSafe Intelligence SDK.
 
 - `index.html` - static developer landing page
 - `assets/` - local site assets used by the page
+
+## Publish
+
+The live web root is owned by `root`, so publishing must use the sudo-backed helper:
+
+```bash
+./scripts/publish-live.sh
+```
