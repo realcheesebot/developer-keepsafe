@@ -67,6 +67,16 @@
       flex-wrap: wrap;
       color: var(--muted);
       font-size: .95rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .swagger-link {
+      display: inline-block;
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: normal;
     }
     .hero {
       display: grid;
@@ -80,6 +90,7 @@
       border-radius: 20px;
       padding: 28px;
       box-shadow: 0 18px 45px rgba(0,0,0,.24);
+      min-width: 0;
     }
     .eyebrow {
       color: var(--accent);
@@ -114,9 +125,12 @@
       gap: 12px;
       flex-wrap: wrap;
       margin-top: 26px;
+      min-width: 0;
     }
     .btn {
       display: inline-block;
+      max-width: 100%;
+      min-width: 0;
       padding: 12px 16px;
       border-radius: 12px;
       text-decoration: none;
@@ -162,6 +176,7 @@
       gap: 18px;
       margin-top: 22px;
     }
+    .grid-3 > *, .grid-2 > * { min-width: 0; }
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .full-width { grid-column: 1 / -1; }
@@ -261,7 +276,7 @@
     <div class="nav">
       <a class="brand" href="https://keepsafe.ai" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="./assets/KeepSafe-orange.png" alt="KeepSafe logo" /><span class="brand-text"><span>KeepSafe Intelligence</span><span>SDK</span></span></a>
       <div class="nav-links">
-        <a href="https://swagger.developer.keepsafe.ai/access-docs/keepsafe-access-api.html" target="_blank" rel="noopener noreferrer">Swagger Documentation</a>
+        <a class="swagger-link" href="https://swagger.developer.keepsafe.ai/access-docs/keepsafe-access-api.html" target="_blank" rel="noopener noreferrer">https://swagger.developer.keepsafe.ai/access-docs/keepsafe-access-api.html</a>
         <a href="https://github.com/SilverPineSoftware/keepsafeintelligence-reference" target="_blank" rel="noopener noreferrer">Reference Implementation</a>
         <a href="https://demo.developer.keepsafe.ai/" target="_blank" rel="noopener noreferrer">Demo</a>
       </div>
@@ -273,7 +288,7 @@
         <h1>Integrate the <a href="https://keepsafe.ai" target="_blank" rel="noopener noreferrer">KeepSafe Intelligence</a> SDK into your own app.</h1>
         <p class="lead">The KeepSafe Intelligence SDK gives integrators a machine-to-machine path into monitored assets and event feeds. Authenticate with OAuth2 client credentials, fetch a user feed, and build your own event views, maps, and alert workflows.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://swagger.developer.keepsafe.ai/access-docs/keepsafe-access-api.html" target="_blank" rel="noopener noreferrer">Open Swagger docs</a>
+          <a class="btn btn-primary swagger-link" href="https://swagger.developer.keepsafe.ai/access-docs/keepsafe-access-api.html" target="_blank" rel="noopener noreferrer">https://swagger.developer.keepsafe.ai/access-docs/keepsafe-access-api.html</a>
           <a class="btn btn-secondary" href="https://github.com/SilverPineSoftware/keepsafeintelligence-reference" target="_blank" rel="noopener noreferrer">Reference implementation</a>
           <a class="btn btn-secondary" href="https://demo.developer.keepsafe.ai/" target="_blank" rel="noopener noreferrer">Demo site</a>
         </div>
